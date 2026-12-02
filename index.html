@@ -59,6 +59,7 @@
         }
       }
       *{box-sizing:border-box}
+      [hidden]{display:none !important}
       html{scroll-behavior:smooth}
       body{
         margin:0;background:var(--bg);color:var(--ink);
@@ -496,7 +497,7 @@
       .app-head .ah-me img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:2px solid var(--persimmon)}
       .demo-status{display:flex;justify-content:space-between;align-items:center;padding:2px 18px 10px;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
       .demo-status .ds-like{color:var(--persimmon-deep)}
-      .deck{position:relative;height:452px;margin:0 14px}
+      .deck{position:relative;z-index:1;height:452px;margin:0 14px}
       .dcard{
         position:absolute;inset:0;background:var(--paper);border:1px solid var(--rule);border-radius:20px;
         overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
@@ -520,7 +521,7 @@
       }
       .stamp.like{left:14px;color:var(--persimmon);border-color:var(--persimmon);transform:rotate(-10deg)}
       .stamp.pass{right:14px;color:var(--ink-faint);border-color:var(--ink-faint);transform:rotate(10deg)}
-      .demo-actions{display:flex;justify-content:center;gap:34px;padding:16px 0 20px}
+      .demo-actions{display:flex;justify-content:center;gap:34px;padding:16px 0 20px;position:relative;z-index:20}
       .act-btn{
         width:62px;height:62px;border-radius:50%;border:2px solid var(--rule);background:var(--paper);
         display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow-sm);
@@ -547,7 +548,7 @@
       .demo-note{text-align:center;font-size:12px;color:var(--ink-soft);margin-top:14px}
       /* match + chat layers */
       .layer{
-        position:absolute;inset:0;z-index:10;background:var(--paper);
+        position:absolute;inset:0;z-index:50;background:var(--paper);
         display:flex;flex-direction:column;align-items:center;padding:34px 24px 26px;text-align:center;
         animation:layerIn .35s ease;
       }
@@ -1298,6 +1299,13 @@
         var idx = 0, likes = 0, busy = false, matched = false;
         var THRESH = 90;
 
+        /* exactly one phone screen at a time: 'match' | 'chat' | null (deck) */
+        function showLayer(which) {
+          matchLayer.hidden = which !== 'match';
+          chatLayer.hidden = which !== 'chat';
+        }
+        showLayer(null);
+
         function layout() {
           cards.forEach(function (c, i) {
             var pos = i - idx;
@@ -1336,7 +1344,7 @@
             matched = false;
             busy = true;
             setTimeout(function () {
-              matchLayer.hidden = false;
+              showLayer('match');
               busy = false;
             }, 420);
           }
@@ -1407,8 +1415,7 @@
 
         /* match -> chat */
         document.getElementById('btnSend').addEventListener('click', function () {
-          matchLayer.hidden = true;
-          chatLayer.hidden = false;
+          showLayer('chat');
           chatReply.hidden = true;
           btnChatNext.hidden = true;
           setTimeout(function () {
@@ -1418,18 +1425,17 @@
           }, 1100);
         });
         document.getElementById('btnMatchBack').addEventListener('click', function () {
-          matchLayer.hidden = true;
+          showLayer(null);
         });
         btnChatNext.addEventListener('click', function () {
-          chatLayer.hidden = true;
+          showLayer(null);
           layout();
         });
 
         /* reset */
         document.getElementById('btnReset').addEventListener('click', function () {
           idx = 0; likes = 0; matched = false; busy = false;
-          matchLayer.hidden = true;
-          chatLayer.hidden = true;
+          showLayer(null);
           cards.forEach(function (c) { c.style.transition = ''; c.style.opacity = '1'; });
           layout();
         });
