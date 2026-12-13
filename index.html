@@ -589,7 +589,7 @@
       .wn-screen-wrap{position:relative;height:100%;border-radius:42px;overflow:hidden;background:#FBF6EC;display:flex;flex-direction:column;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:#2E2118}
       .wn-statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 26px 2px;font-size:14px;font-weight:700;flex:none}
       .wn-island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:104px;height:28px;background:#1c1410;border-radius:16px;z-index:30}
-      .wn-main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:104px}
+      .wn-main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:128px}
       .wn-main::-webkit-scrollbar{display:none}
       .wn-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 6px}
       .wn-title{font-size:24px;font-weight:800;letter-spacing:-.01em}
@@ -781,7 +781,8 @@
         .wn-tabbar{bottom:calc(10px + env(safe-area-inset-bottom))}
       }
 
-/* ---------- fixed mobile CTA ---------- */
+@media(max-height:720px){.wn-deck{height:440px}}
+      /* ---------- fixed mobile CTA ---------- */
       .fixed-cta{
         position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
         padding:10px 14px calc(10px + env(safe-area-inset-bottom));
@@ -1574,7 +1575,7 @@
         function deckHtml(list){
           var rest = state.deck.slice(state.deckPos);
           if (!rest.length) return '<div class="wn-empty"><div class="big">🐾</div><p>候補を見終わりました</p><button class="wn-btn" data-act="deck-reset" style="max-width:240px;margin:0 auto">もう一度見る</button></div>';
-          var cards = rest.slice(0,3).map(function(d, i){
+          var cards = rest.slice(0,3).map(function(id, i){ var d = dog(id);
             var style = 'z-index:'+(10-i)+';transform:translateY('+(i*10)+'px) scale('+(1-i*0.035)+')';
             return '<article class="wn-dcard" data-deck="'+d.id+'" style="'+style+'">'
               + '<span class="wn-stamp like">気になる</span><span class="wn-stamp pass">また今度</span>'
@@ -1660,7 +1661,7 @@
         function scrMe(){
           var h = header('愛犬', false);
           h += '<div class="wn-profile-card"><div class="wn-profile-top"><img class="wn-profile-ava" src="'+PH.mugi+'" alt="むぎ">'
-            + '<div><div class="wn-name">むぎ</div><div class="wn-meta">柴犬 ・ 3歳 ・ 8.6kg</div>'
+            + '<div><div class="wn-name">むぎ</div><div class="wn-meta">トイプードル ・ 3歳 ・ 4.2kg</div>'
             + '<div class="wn-tags" style="margin:8px 0 0"><span class="wn-tag">おっとり</span><span class="wn-tag m">朝散歩</span></div></div></div>'
             + '<div class="wn-rows">'
             + '<div class="wn-row"><span>最寄り駅</span><span>森ノ宮駅</span></div>'
