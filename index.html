@@ -1585,10 +1585,10 @@
               + '<div class="wn-info"><span>お散歩 <b>'+d.place+'</b></span><span>時間帯 <b>'+d.time+'</b></span></div>'
               + '</div></article>';
           }).join('');
-          return '<div class="wn-deck-wrap"><div class="wn-deck" id="wnDeck">'+cards+'</div>'
+          return '<div class="wn-deck-wrap"><div class="wn-deck-count" style="text-align:right;padding:0 4px 8px">あと '+rest.length+' 匹</div><div class="wn-deck" id="wnDeck">'+cards+'</div>'
             + '<div class="wn-deck-btns"><button class="wn-round pass" data-act="deck-pass" aria-label="また今度">'+ICONS.x+'</button>'
             + '<button class="wn-round like" data-act="deck-like" aria-label="気になる">'+ICONS.heart+'</button></div>'
-            + '<div class="wn-deck-count">あと '+rest.length+' 匹</div></div>';
+            + '</div>';
         }
         function scrMatch(){
           var c = counts();
