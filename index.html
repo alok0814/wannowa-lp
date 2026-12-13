@@ -678,7 +678,7 @@
       .wn-empty p{font-size:14px;font-weight:700;margin:0 0 16px;line-height:1.6}
       /* swipe deck */
       .wn-deck-wrap{padding:6px 20px 0}
-      .wn-deck{position:relative;height:452px}
+      .wn-deck{position:relative;height:424px}
       .wn-dcard{position:absolute;inset:0;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 12px 34px rgba(59,42,26,.16);touch-action:none;user-select:none;-webkit-user-select:none}
       .wn-dcard img{width:100%;height:62%;object-fit:cover;display:block;pointer-events:none}
       .wn-dcard-body{padding:16px 18px}
@@ -781,7 +781,7 @@
         .wn-tabbar{bottom:calc(10px + env(safe-area-inset-bottom))}
       }
 
-@media(max-height:720px){.wn-deck{height:412px}}
+@media(max-height:720px){.wn-deck{height:392px}}
       /* ---------- fixed mobile CTA ---------- */
       .fixed-cta{
         position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
@@ -1565,7 +1565,7 @@
           var list = filteredDogs();
           var h = header('犬友を探す', true);
           h += chipRow('genre', ['すべて','お散歩','ドッグカフェ','公園遊び','小型犬','朝活','お花見']);
-          h += chipRow('area', ['すべて','大阪城公園','森ノ宮','谷町四丁目','玉造']);
+          if (state.view!=='swipe') h += chipRow('area', ['すべて','大阪城公園','森ノ宮','谷町四丁目','玉造']);
           h += '<div class="wn-seg"><button class="'+(state.view==='list'?'on':'')+'" data-act="view" data-val="list">一覧</button><button class="'+(state.view==='swipe'?'on':'')+'" data-act="view" data-val="swipe">スワイプ</button></div>';
           if (state.view==='swipe') return h + deckHtml(list);
           if (!list.length) return h + '<div class="wn-empty"><div class="big">🐾</div><p>条件に合う犬友がいません</p></div>';
